@@ -126,7 +126,7 @@
     </text>
     <text y="118" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.47s" dur="0.05s" fill="freeze" />
-      <tspan class="key">Languages:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">CSS (39%), Blade (19%), TypeScript (15%), JavaScript (12%)</tspan>
+      <tspan class="key">Languages:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">CSS (39%), Blade (19%), TypeScript (14%), JavaScript (12%)</tspan>
     </text>
 
     <g opacity="0">
@@ -140,7 +140,7 @@
       <animate attributeName="opacity" from="0" to="1" begin="3.59s" dur="0.05s" fill="freeze" />
       <text y="214" class="section">GitHub Stats</text>
       <text y="234">
-        <tspan class="key">Repos:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">18     </tspan>
+        <tspan class="key">Repos:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">19     </tspan>
         <tspan class="dim"> | </tspan>
         <tspan class="key">Stars:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">0</tspan>
       </text>
@@ -150,7 +150,7 @@
         <tspan class="key">Following:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3</tspan>
       </text>
       <text y="274">
-        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">246    </tspan>
+        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">249    </tspan>
         <tspan class="dim"> | </tspan>
         <tspan class="key">Top Repo:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">dropcap.js (★0)</tspan>
       </text>
