@@ -1,5 +1,21 @@
 [![mchmddiazz's GitHub stats](https://gitshine.com/card/mchmddiazz?theme=transparent)](https://gitshine.com/stats/mchmddiazz)
 
+
+```bash
+~/mchmddiazz/ [main] curl -s -X GET https://api.tamdev.biz.id/contact | jq
+> Connecting to api.tamdev.biz.id...
+> Waiting for response... 200 OK
+
+{
+  "contacts": {
+    "github": "https://github.com/mchmddiazz",
+    "website": "https://tamdev.biz.id"
+  }
+}
+
+~/mchmddiazz/ [main] █
+```
+
 <!-- ### `~ $ whoami`
 
 ```text
