@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="./neofetch.svg?v=22" alt="mchmddiazz neofetch" width="100%" />
+  <img src="./neofetch.svg" alt="mchmddiazz neofetch" width="100%" />
   <br/>
   <br/>
-  <img src="./projects.svg?v=22" alt="mchmddiazz projects" width="100%" />
+  <img src="./projects.svg" alt="mchmddiazz projects" width="100%" />
   <br/>
   <br/>
   <sub>
