@@ -1,10 +1,18 @@
 import os
 import json
+import html
 import urllib.request
 from datetime import datetime, timezone
 
 USERNAME = "mchmddiazz"
 TOKEN = os.environ.get("GITHUB_TOKEN")
+
+PINNED_PROJECTS = [
+    "shopify-product-filter",
+    "j-ginda",
+    "wfx-tamdev",
+    "wfx-telegram-bot",
+]
 
 QUERY = """
 query($login: String!) {
@@ -21,7 +29,11 @@ query($login: String!) {
       totalCount
       nodes {
         name
+        description
         stargazerCount
+        primaryLanguage {
+          name
+        }
         languages(first: 5, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -68,13 +80,14 @@ def calculate_uptime(created_at_str):
 def pad_right(value, width=7):
     return str(value).ljust(width)
 
-def main():
-    user = fetch_github_data()
+def truncate(text, max_len):
+    if not text:
+        return "No description"
+    text = text.strip()
+    return text if len(text) <= max_len else text[: max_len - 3].rstrip() + "..."
 
-    # 1. Uptime
+def render_neofetch(user):
     uptime = calculate_uptime(user["createdAt"])
-
-    # 2. Repos, Total Stars, and Languages
     repos = user["repositories"]["nodes"]
     repo_count = user["repositories"]["totalCount"]
     total_stars = sum(r["stargazerCount"] for r in repos)
@@ -92,24 +105,22 @@ def main():
     sorted_langs = sorted(lang_sizes.items(), key=lambda x: x[1], reverse=True)[:4]
     top_langs_str = ", ".join(f"{name} ({round((size / total_bytes) * 100)}%)" for name, size in sorted_langs)
 
-    # 3. Social & Contributions
     followers = user["followers"]["totalCount"]
     following = user["following"]["totalCount"]
     contributions = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
 
-    # 4. Render SVG
     with open("scripts/template.svg", "r", encoding="utf-8") as f:
         svg = f.read()
 
     replacements = {
-        "{{UPTIME}}": uptime,
-        "{{LANGUAGES}}": top_langs_str,
+        "{{UPTIME}}": html.escape(uptime),
+        "{{LANGUAGES}}": html.escape(top_langs_str),
         "{{REPOS}}": pad_right(repo_count),
         "{{STARS}}": str(total_stars),
         "{{FOLLOWERS}}": pad_right(followers),
         "{{FOLLOWING}}": str(following),
         "{{CONTRIBUTIONS}}": pad_right(contributions),
-        "{{TOP_REPO}}": top_repo_str,
+        "{{TOP_REPO}}": html.escape(top_repo_str),
     }
 
     for placeholder, val in replacements.items():
@@ -118,7 +129,32 @@ def main():
     with open("neofetch.svg", "w", encoding="utf-8") as f:
         f.write(svg)
 
-    print("Successfully generated animated neofetch.svg")
+def render_projects(user):
+    repo_map = {r["name"]: r for r in user["repositories"]["nodes"]}
+
+    with open("scripts/projects_template.svg", "r", encoding="utf-8") as f:
+        svg = f.read()
+
+    for idx, repo_name in enumerate(PINNED_PROJECTS, start=1):
+        repo = repo_map.get(repo_name, {})
+        display_name = truncate(repo_name + "/", 24)
+        desc = truncate(repo.get("description"), 40)
+        lang = (repo.get("primaryLanguage") or {}).get("name") or "Shell"
+        stars = f"★ {repo.get('stargazerCount', 0)}"
+
+        svg = svg.replace(f"{{{{P{idx}_NAME}}}}", html.escape(display_name))
+        svg = svg.replace(f"{{{{P{idx}_DESC}}}}", html.escape(desc))
+        svg = svg.replace(f"{{{{P{idx}_LANG}}}}", html.escape(lang[:10]))
+        svg = svg.replace(f"{{{{P{idx}_STARS}}}}", html.escape(stars))
+
+    with open("projects.svg", "w", encoding="utf-8") as f:
+        f.write(svg)
+
+def main():
+    user = fetch_github_data()
+    render_neofetch(user)
+    render_projects(user)
+    print("Successfully generated neofetch.svg and projects.svg")
 
 if __name__ == "__main__":
     main()
