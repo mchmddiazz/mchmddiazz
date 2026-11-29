@@ -25,7 +25,7 @@ query($login: String!) {
         totalContributions
       }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
       totalCount
       nodes {
         name
@@ -138,7 +138,7 @@ def render_projects(user):
     for idx, repo_name in enumerate(PINNED_PROJECTS, start=1):
         repo = repo_map.get(repo_name, {})
         display_name = truncate(repo_name + "/", 24)
-        desc = truncate(repo.get("description"), 40)
+        desc = truncate(repo.get("description"), 36)
         lang = (repo.get("primaryLanguage") or {}).get("name") or "Shell"
         stars = f"★ {repo.get('stargazerCount', 0)}"
 

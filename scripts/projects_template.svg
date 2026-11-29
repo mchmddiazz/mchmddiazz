@@ -15,7 +15,6 @@
   </style>
 
   <defs>
-    
     <clipPath id="ls-clip">
       <rect x="195" y="48" width="0" height="22">
         <animate attributeName="width" values="0;8.15;16.3;24.45;32.6;40.75;48.9;57.05;65.2;73.35;81.5;89.65;97.8;105.95;114.1;122.25;130.4;138.55" begin="0.2s" dur="0.85s" fill="freeze" />
@@ -54,51 +53,47 @@
 
   
   <g class="font" transform="translate(24, 118)">
-    
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="1.28s" dur="0.05s" fill="freeze" />
       <text y="0">
         <tspan class="perm">drwxr-xr-x</tspan>
         <tspan class="repo" x="100">{{P1_NAME}}</tspan>
-        <tspan class="desc" x="320">{{P1_DESC}}</tspan>
-        <tspan class="lang" x="670">{{P1_LANG}}</tspan>
-        <tspan class="star" x="765">{{P1_STARS}}</tspan>
+        <tspan class="desc" x="315">{{P1_DESC}}</tspan>
+        <tspan class="lang" x="635">{{P1_LANG}}</tspan>
+        <tspan class="star" x="735">{{P1_STARS}}</tspan>
       </text>
     </g>
 
-    
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="1.36s" dur="0.05s" fill="freeze" />
       <text y="24">
         <tspan class="perm">drwxr-xr-x</tspan>
         <tspan class="repo" x="100">{{P2_NAME}}</tspan>
-        <tspan class="desc" x="320">{{P2_DESC}}</tspan>
-        <tspan class="lang" x="670">{{P2_LANG}}</tspan>
-        <tspan class="star" x="765">{{P2_STARS}}</tspan>
+        <tspan class="desc" x="315">{{P2_DESC}}</tspan>
+        <tspan class="lang" x="635">{{P2_LANG}}</tspan>
+        <tspan class="star" x="735">{{P2_STARS}}</tspan>
       </text>
     </g>
 
-    
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="1.44s" dur="0.05s" fill="freeze" />
       <text y="48">
         <tspan class="perm">drwxr-xr-x</tspan>
         <tspan class="repo" x="100">{{P3_NAME}}</tspan>
-        <tspan class="desc" x="320">{{P3_DESC}}</tspan>
-        <tspan class="lang" x="670">{{P3_LANG}}</tspan>
-        <tspan class="star" x="765">{{P3_STARS}}</tspan>
+        <tspan class="desc" x="315">{{P3_DESC}}</tspan>
+        <tspan class="lang" x="635">{{P3_LANG}}</tspan>
+        <tspan class="star" x="735">{{P3_STARS}}</tspan>
       </text>
     </g>
 
-    
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="1.52s" dur="0.05s" fill="freeze" />
       <text y="72">
         <tspan class="perm">drwxr-xr-x</tspan>
         <tspan class="repo" x="100">{{P4_NAME}}</tspan>
-        <tspan class="desc" x="320">{{P4_DESC}}</tspan>
-        <tspan class="lang" x="670">{{P4_LANG}}</tspan>
-        <tspan class="star" x="765">{{P4_STARS}}</tspan>
+        <tspan class="desc" x="315">{{P4_DESC}}</tspan>
+        <tspan class="lang" x="635">{{P4_LANG}}</tspan>
+        <tspan class="star" x="735">{{P4_STARS}}</tspan>
       </text>
     </g>
   </g>
