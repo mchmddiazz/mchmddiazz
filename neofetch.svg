@@ -18,7 +18,7 @@
   </style>
 
   <defs>
-    <!-- tes -->
+    
     <clipPath id="ssh-clip">
       <rect x="132" y="48" width="0" height="22">
         <animate attributeName="width" values="0;8.15;16.3;24.45;32.6;40.75;48.9;57.05;65.2;73.35;81.5;89.65;97.8;105.95;114.1;122.25;130.4;138.55;146.7;154.85;163;171.15" begin="0.2s" dur="1.05s" fill="freeze" />
@@ -100,7 +100,7 @@
     <text y="182" class="w">             ▀▀         </text>
   </g>
 
-  
+  <!-- tes -->
   <g class="font" transform="translate(260, 154)">
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.17s" dur="0.05s" fill="freeze" />
@@ -122,11 +122,11 @@
     </text>
     <text y="98" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.41s" dur="0.05s" fill="freeze" />
-      <tspan class="key">Uptime:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">{{UPTIME}}</tspan>
+      <tspan class="key">Uptime:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">9 years, 1 months on GitHub</tspan>
     </text>
     <text y="118" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.47s" dur="0.05s" fill="freeze" />
-      <tspan class="key">Languages:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">{{LANGUAGES}}</tspan>
+      <tspan class="key">Languages:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">TypeScript (59%), Blade (18%), Python (9%), PHP (7%)</tspan>
     </text>
 
     <g opacity="0">
@@ -140,19 +140,19 @@
       <animate attributeName="opacity" from="0" to="1" begin="3.59s" dur="0.05s" fill="freeze" />
       <text y="214" class="section">GitHub Stats</text>
       <text y="234">
-        <tspan class="key">Repos:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">{{REPOS}}</tspan>
+        <tspan class="key">Repos:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">15     </tspan>
         <tspan class="dim"> | </tspan>
-        <tspan class="key">Stars:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">{{STARS}}</tspan>
+        <tspan class="key">Stars:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">0</tspan>
       </text>
       <text y="254">
-        <tspan class="key">Followers:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">{{FOLLOWERS}}</tspan>
+        <tspan class="key">Followers:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3      </tspan>
         <tspan class="dim"> | </tspan>
-        <tspan class="key">Following:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">{{FOLLOWING}}</tspan>
+        <tspan class="key">Following:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3</tspan>
       </text>
       <text y="274">
-        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">{{CONTRIBUTIONS}}</tspan>
+        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">235    </tspan>
         <tspan class="dim"> | </tspan>
-        <tspan class="key">Top Repo:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">{{TOP_REPO}}</tspan>
+        <tspan class="key">Top Repo:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">select2-with-s (★0)</tspan>
       </text>
     </g>
 
