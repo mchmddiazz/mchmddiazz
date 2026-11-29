@@ -100,7 +100,7 @@
     <text y="182" class="w">             ▀▀         </text>
   </g>
 
-  
+  <!-- tes -->
   <g class="font" transform="translate(260, 154)">
     <g opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.17s" dur="0.05s" fill="freeze" />
