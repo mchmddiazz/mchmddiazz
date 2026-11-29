@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./neofetch.svg" alt="mchmddiazz neofetch" width="100%" />
+  <img src="./neofetch.svg?v=2" alt="mchmddiazz neofetch" width="100%" />
 </div>
 
 <br />
