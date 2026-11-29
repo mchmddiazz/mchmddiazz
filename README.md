@@ -1,8 +1,10 @@
 <div align="center">
-  <img src="./neofetch.svg?v=7" alt="mchmddiazz neofetch" width="100%" />
-  <br />
-  <img src="./projects.svg?v=7" alt="mchmddiazz projects" width="100%" />
-  <br />
+  <img src="./neofetch.svg?v=8" alt="mchmddiazz neofetch" width="100%" />
+  <br/>
+  <br/>
+  <img src="./projects.svg?v=8" alt="mchmddiazz projects" width="100%" />
+  <br/>
+  <br/>
   <sub>
     <a href="https://github.com/mchmddiazz/shopify-product-filter">shopify-product-filter</a> •
     <a href="https://github.com/mchmddiazz/j-ginda">j-ginda</a> •
