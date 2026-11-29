@@ -1,4 +1,6 @@
-### `~ $ whoami`
+[![mchmddiazz's GitHub stats](https://gitshine.com/card/mchmddiazz?theme=transparent)](https://gitshine.com/stats/mchmddiazz)
+
+<!-- ### `~ $ whoami`
 
 ```text
 mochamad dhias ath thariq — open-source maintainer
@@ -51,4 +53,4 @@ contributions  153 (last 12 months)
 
 <a href="https://github.com/mchmddiazz">GitHub</a> · <a href="https://tamdev.biz.id">Website</a>
 
-<sub>Plain Terminal · every line is real data · made with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub>
+<sub>Plain Terminal · every line is real data · made with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub> -->
