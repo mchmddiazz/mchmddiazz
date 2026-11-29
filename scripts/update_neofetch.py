@@ -118,7 +118,7 @@ def main():
     with open("neofetch.svg", "w", encoding="utf-8") as f:
         f.write(svg)
 
-    print("Successfully generated neofetch.svg")
+    print("Successfully generated animated neofetch.svg")
 
 if __name__ == "__main__":
     main()
