@@ -13,7 +13,72 @@
     .cursor { fill: #58a6ff; }
     .o { fill: #ff7b00; }
     .w { fill: #ffffff; }
+
+    /* 1. Typing animation for "neofetch" (8 chars = 65px) */
+    @keyframes typeCmd {
+      0%, 15% { width: 0px; }
+      55%, 100% { width: 66px; }
+    }
+    .cmd-clip {
+      animation: typeCmd 2.2s steps(8, end) forwards;
+    }
+
+    /* 2. Top cursor moves with typing, then disappears when command runs */
+    @keyframes moveTopCursor {
+      0%, 15% { transform: translateX(0px); opacity: 1; }
+      55% { transform: translateX(66px); opacity: 1; }
+      68% { transform: translateX(66px); opacity: 1; }
+      69%, 100% { transform: translateX(66px); opacity: 0; }
+    }
+    .top-cursor {
+      animation: moveTopCursor 2.2s steps(8, end) forwards;
+    }
+
+    /* 3. Neofetch output pops onto screen after command executes */
+    @keyframes showOutput {
+      0%, 68% { opacity: 0; }
+      69%, 100% { opacity: 1; }
+    }
+    .neofetch-output {
+      opacity: 0;
+      animation: showOutput 2.2s linear forwards;
+    }
+
+    /* 4. Staggered line-by-line scanline reveal for the stats */
+    @keyframes lineReveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .r1 { opacity: 0; animation: lineReveal 0.05s linear 1.55s forwards; }
+    .r2 { opacity: 0; animation: lineReveal 0.05s linear 1.62s forwards; }
+    .r3 { opacity: 0; animation: lineReveal 0.05s linear 1.69s forwards; }
+    .r4 { opacity: 0; animation: lineReveal 0.05s linear 1.76s forwards; }
+    .r5 { opacity: 0; animation: lineReveal 0.05s linear 1.83s forwards; }
+    .r6 { opacity: 0; animation: lineReveal 0.05s linear 1.90s forwards; }
+    .r7 { opacity: 0; animation: lineReveal 0.05s linear 1.97s forwards; }
+    .r8 { opacity: 0; animation: lineReveal 0.05s linear 2.04s forwards; }
+    .r9 { opacity: 0; animation: lineReveal 0.05s linear 2.11s forwards; }
+
+    /* 5. Bottom idle prompt &amp; blinking cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .bottom-prompt {
+      opacity: 0;
+      animation: lineReveal 0.05s linear 2.2s forwards;
+    }
+    .blink-cursor {
+      animation: blink 1s infinite;
+    }
   </style>
+
+  <defs>
+    
+    <clipPath id="typing-clip">
+      <rect class="cmd-clip" x="195" y="48" width="0" height="22" />
+    </clipPath>
+  </defs>
 
   
   <rect class="bg" x="1" y="1" width="838" height="438" />
@@ -28,11 +93,13 @@
 
   
   <text x="24" y="64" class="font">
-    <tspan class="prompt-user">mchmddiazz@github</tspan><tspan class="dim">:~$ </tspan><tspan class="prompt-cmd">neofetch</tspan>
+    <tspan class="prompt-user">mchmddiazz@github</tspan><tspan class="dim">:~$ </tspan>
   </text>
+  <text x="195" y="64" class="font prompt-cmd" clip-path="url(#typing-clip)">neofetch</text>
+  <rect class="cursor top-cursor" x="195" y="51" width="8.5" height="16" />
 
   
-  <g class="pixel" transform="translate(26, 94)" xml:space="preserve">
+  <g class="pixel neofetch-output" transform="translate(26, 94)" xml:space="preserve">
     <text y="0" class="o">             ▄█         </text>
     <text y="14" class="o">            ▄<tspan class="w">█</tspan>█         </text>
     <text y="28" class="o">           ▄<tspan class="w">██</tspan>█         </text>
@@ -51,38 +118,44 @@
 
   
   <g class="font" transform="translate(260, 96)">
-    <text y="0"><tspan class="prompt-user">mchmddiazz</tspan><tspan class="val">@</tspan><tspan class="prompt-user">github</tspan></text>
-    <text y="18" class="dim">--------------------------------------------------</text>
+    <g class="r1">
+      <text y="0"><tspan class="prompt-user">mchmddiazz</tspan><tspan class="val">@</tspan><tspan class="prompt-user">github</tspan></text>
+      <text y="18" class="dim">--------------------------------------------------</text>
+    </g>
 
-    <text y="38"><tspan class="key">Name:</tspan><tspan class="dim"> .......... </tspan><tspan class="val">Mochamad Dhias Ath Thariq</tspan></text>
-    <text y="58"><tspan class="key">Role:</tspan><tspan class="dim"> .......... </tspan><tspan class="val">Frontend Developer</tspan></text>
-    <text y="78"><tspan class="key">Location:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">Bandung, Indonesia</tspan></text>
-    <text y="98"><tspan class="key">Uptime:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">9 years, 1 months on GitHub</tspan></text>
-    <text y="118"><tspan class="key">Languages:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">TypeScript (59%), Blade (18%), Python (9%), PHP (7%)</tspan></text>
+    <text y="38" class="r2"><tspan class="key">Name:</tspan><tspan class="dim"> .......... </tspan><tspan class="val">Mochamad Dhias Ath Thariq</tspan></text>
+    <text y="58" class="r3"><tspan class="key">Role:</tspan><tspan class="dim"> .......... </tspan><tspan class="val">Frontend Developer</tspan></text>
+    <text y="78" class="r4"><tspan class="key">Location:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">Bandung, Indonesia</tspan></text>
+    <text y="98" class="r5"><tspan class="key">Uptime:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">9 years, 1 months on GitHub</tspan></text>
+    <text y="118" class="r6"><tspan class="key">Languages:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">TypeScript (59%), Blade (18%), Python (9%), PHP (7%)</tspan></text>
 
-    <text y="146" class="section">Contact</text>
-    <text y="166"><tspan class="key">GitHub:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">github.com/mchmddiazz</tspan></text>
-    <text y="186"><tspan class="key">Website:</tspan><tspan class="dim"> ....... </tspan><tspan class="val">tamdev.biz.id</tspan></text>
+    <g class="r7">
+      <text y="146" class="section">Contact</text>
+      <text y="166"><tspan class="key">GitHub:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">github.com/mchmddiazz</tspan></text>
+      <text y="186"><tspan class="key">Website:</tspan><tspan class="dim"> ....... </tspan><tspan class="val">tamdev.biz.id</tspan></text>
+    </g>
 
-    <text y="214" class="section">GitHub Stats</text>
-    <text y="234">
-      <tspan class="key">Repos:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">15     </tspan>
-      <tspan class="dim"> | </tspan>
-      <tspan class="key">Stars:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">0</tspan>
-    </text>
-    <text y="254">
-      <tspan class="key">Followers:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3      </tspan>
-      <tspan class="dim"> | </tspan>
-      <tspan class="key">Following:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3</tspan>
-    </text>
-    <text y="274">
-      <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">229    </tspan>
-      <tspan class="dim"> | </tspan>
-      <tspan class="key">Top Repo:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">select2-with-s (★0)</tspan>
-    </text>
+    <g class="r8">
+      <text y="214" class="section">GitHub Stats</text>
+      <text y="234">
+        <tspan class="key">Repos:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">15     </tspan>
+        <tspan class="dim"> | </tspan>
+        <tspan class="key">Stars:</tspan><tspan class="dim"> ......... </tspan><tspan class="val">0</tspan>
+      </text>
+      <text y="254">
+        <tspan class="key">Followers:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3      </tspan>
+        <tspan class="dim"> | </tspan>
+        <tspan class="key">Following:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3</tspan>
+      </text>
+      <text y="274">
+        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">231    </tspan>
+        <tspan class="dim"> | </tspan>
+        <tspan class="key">Top Repo:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">select2-with-s (★0)</tspan>
+      </text>
+    </g>
 
     
-    <g transform="translate(0, 296)">
+    <g class="r9" transform="translate(0, 296)">
       <rect x="0" y="0" width="24" height="14" fill="#161b22" />
       <rect x="24" y="0" width="24" height="14" fill="#ff7b72" />
       <rect x="48" y="0" width="24" height="14" fill="#3fb950" />
@@ -95,8 +168,10 @@
   </g>
 
   
-  <text x="24" y="420" class="font">
-    <tspan class="prompt-user">mchmddiazz@github</tspan><tspan class="dim">:~$ </tspan>
-  </text>
-  <rect class="cursor" x="195" y="407" width="9" height="16" />
+  <g class="bottom-prompt">
+    <text x="24" y="420" class="font">
+      <tspan class="prompt-user">mchmddiazz@github</tspan><tspan class="dim">:~$ </tspan>
+    </text>
+    <rect class="cursor blink-cursor" x="195" y="407" width="8.5" height="16" />
+  </g>
 </svg>
