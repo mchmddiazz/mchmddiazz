@@ -150,7 +150,7 @@
         <tspan class="key">Following:</tspan><tspan class="dim"> ..... </tspan><tspan class="val">3</tspan>
       </text>
       <text y="274">
-        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">244    </tspan>
+        <tspan class="key">Commits (1y):</tspan><tspan class="dim"> .. </tspan><tspan class="val">246    </tspan>
         <tspan class="dim"> | </tspan>
         <tspan class="key">Top Repo:</tspan><tspan class="dim"> ...... </tspan><tspan class="val">dropcap.js (★0)</tspan>
       </text>
