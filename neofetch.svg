@@ -122,7 +122,7 @@
     </text>
     <text y="98" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.41s" dur="0.05s" fill="freeze" />
-      <tspan class="key">Uptime:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">9 years, 1 months on GitHub</tspan>
+      <tspan class="key">Uptime:</tspan><tspan class="dim"> ........ </tspan><tspan class="val">9 years, 2 months on GitHub</tspan>
     </text>
     <text y="118" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="3.47s" dur="0.05s" fill="freeze" />
